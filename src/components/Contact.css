@@ -1,141 +1,114 @@
-/* 30% so the fixed hero backdrop shows through (Hero.css). */
-.contact {
-  background: linear-gradient(135deg, rgb(26 26 26 / 0.3), rgb(45 45 45 / 0.3));
-  color: var(--color-text-light);
-}
-
 .contact__layout {
   display: grid;
-  gap: var(--spacing-2xl);
-}
-
-.contact__eyebrow {
-  color: var(--color-primary-gold);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
-  text-transform: uppercase;
-  margin-bottom: var(--spacing-sm);
+  gap: clamp(2.5rem, 6vw, 5rem);
 }
 
 .contact__title {
-  font-size: var(--font-size-3xl);
-  line-height: var(--line-height-tight);
-  color: var(--color-text-light);
   margin-bottom: var(--spacing-md);
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
 }
 
 .contact__lead {
+  max-width: 32em;
+  margin-bottom: var(--spacing-xl);
   color: var(--color-secondary-light-gray);
-  max-width: 34rem;
-  margin-bottom: var(--spacing-lg);
 }
 
 .contact__cta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
 }
 
-.contact__btn-ghost {
-  background: transparent;
-  color: var(--color-primary-gold);
-  border: 2px solid var(--color-primary-gold);
-}
-
-.contact__btn-ghost:hover {
-  background: var(--color-primary-gold);
-  color: var(--color-btn-primary-text);
+.contact__cta .btn {
+  flex: 1 1 100%;
 }
 
 .contact__areas {
-  list-style: none;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .contact__areas li {
-  padding: 4px var(--spacing-sm);
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: var(--spacing-xs) 0.75rem;
+  border: 1px solid var(--color-line-gold);
   border-radius: var(--radius-full);
-  color: var(--color-primary-gold-light);
   font-size: var(--font-size-sm);
+  color: var(--color-primary-gold-light);
 }
 
 .contact__channels {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
 }
 
-.contact__tile {
-  display: flex;
+.contact__row,
+.contact__row:hover {
+  display: grid;
+  grid-template-columns: 1.5rem auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-md);
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  gap: var(--spacing-md);
+  padding-block: var(--spacing-md);
+  border-bottom: 1px solid var(--color-line);
   color: var(--color-text-light);
   text-decoration: none;
-  transition: var(--transition-normal);
 }
 
-.contact__tile:hover,
-.contact__tile:focus-visible {
-  translate: 0 -3px; /* not transform: Motion owns it (reveal) */
-  background: rgba(212, 175, 55, 0.12);
-  border-color: var(--color-primary-gold);
-  box-shadow: var(--shadow-gold);
-}
-
-.contact__tile-icon {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
+.contact__icon {
   display: grid;
   place-items: center;
-  font-size: 22px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.contact__tile-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.contact__tile-label {
   color: var(--color-primary-gold);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
 }
 
-.contact__tile-value {
+.contact__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact__icon img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.contact__label {
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  overflow-wrap: anywhere;
+  color: var(--color-secondary-light-gray);
 }
 
-@media (min-width: 560px) {
-  .contact__channels {
-    grid-template-columns: repeat(2, 1fr);
+.contact__value {
+  font-weight: var(--font-weight-medium);
+  text-align: right;
+  overflow-wrap: anywhere;
+  transition: color var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact__row:hover .contact__value {
+    color: var(--color-primary-gold);
+  }
+}
+
+@media (min-width: 600px) {
+  .contact__cta .btn {
+    flex: 0 0 auto;
   }
 }
 
 @media (min-width: 992px) {
   .contact__layout {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-  }
-
-  .contact__title {
-    font-size: var(--font-size-4xl);
   }
 }

@@ -1,65 +1,46 @@
 ---
 import { Picture, getImage } from "astro:assets";
-import aLogo from "../assets/logo/a-logo-opt.png";
-import abaddonLogo from "../assets/logo/abaddon-opt.png";
-import bLogo from "../assets/logo/b-logo-opt.png";
+import mark from "../assets/logo/abaddon-opt.png";
 import logo from "../assets/logo/abaddon-logo-opt.png";
+import { FDA_LICENSE, PHONES, telHref, whatsappHref } from "../site";
 import "./Hero.css";
 
-// Watermark at 10% opacity behind the hero: a 400px webp is plenty.
+const [main] = PHONES;
+// Watermark at 10% opacity behind the page: a 400px webp is plenty.
 const watermark = (await getImage({ src: logo, width: 400, format: "webp" })).src;
 ---
 
-{/* The watermark is the page's LCP image and is only discovered through CSS: preload it. */}
+{/* The watermark is only discovered through CSS: preload it. */}
 <link rel="preload" as="image" href={watermark} fetchpriority="high" />
 <section id="hero" class="hero" style={`--hero-watermark: url(${watermark})`}>
-  <div class="hero__overlay"></div>
   <canvas class="hero__canvas" aria-hidden="true"></canvas>
   <div class="container hero__content">
-    <h1 class="hero__title">Abaddon Pest Control Services Inc.</h1>
-
-    <div class="hero__logo-sequence">
-      <Picture
-        src={aLogo}
-        formats={["webp"]}
-        alt="A"
-        class="hero__logo-item hero__logo-item--1"
-        width={429}
-        height={115}
-        loading="eager"
-      />
-      <Picture
-        src={abaddonLogo}
-        formats={["webp"]}
-        alt="Abaddon"
-        class="hero__logo-item hero__logo-item--2"
-        width={363}
-        height={363}
-        loading="eager"
-        fetchpriority="high"
-      />
-      <Picture
-        src={bLogo}
-        formats={["webp"]}
-        alt="B"
-        class="hero__logo-item hero__logo-item--3"
-        width={380}
-        height={132}
-        loading="eager"
-      />
+    <div class="hero__text">
+      <h1 class="hero__title">Termite &amp; pest control in Dasmariñas, Cavite</h1>
+      <p class="hero__lead">
+        FDA-licensed and serving Cavite since 2020. The first inspection is free, then we treat with Integrated Pest
+        Management across Dasmariñas, Muntinlupa, Parañaque and Las Piñas.
+      </p>
+      <div class="hero__cta">
+        <a href={telHref(main.e164)} class="btn btn-primary">Call {main.display}</a>
+        <a href={whatsappHref(main.e164)} class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+          Message on WhatsApp
+        </a>
+      </div>
+      <p class="hero__license">FDA license {FDA_LICENSE}</p>
     </div>
-
-    <div class="hero__subtitle">
-      <ul class="hero__services-list">
-        <li>✓ Professional termite control &amp; treatment</li>
-        <li>✓ Cockroach, ants, rats &amp; rodents control</li>
-        <li>✓ Flies, bees, mosquito &amp; bed bugs control</li>
-        <li>✓ Flea &amp; tick control + disinfection services</li>
-        <li>✓ Integrated Pest Management (IPM) approach</li>
-        <li>✓ <strong>1 FREE INSPECTION</strong></li>
-        <li>✓ Licensed PCO serving Dasmariñas, Muntinlupa, Parañaque since 2020</li>
-      </ul>
-    </div>
+    {/* The particles (hero-scene.ts) form over this image, then it fades in under them. */}
+    <Picture
+      src={mark}
+      formats={["webp"]}
+      alt="Abaddon Pest Control Services logo"
+      class="hero__mark"
+      pictureAttributes={{ class: "hero__mark-frame" }}
+      width={363}
+      height={363}
+      loading="eager"
+      fetchpriority="high"
+    />
   </div>
 </section>
 

@@ -39,7 +39,10 @@
   --color-bg-secondary: #fff8dc; /* Secondary background */
   --color-bg-dark: #1a1a1a; /* Dark sections */
   --color-bg-gold: #f4e4bc; /* Gold background sections */
-  --color-bg-overlay: rgba(26, 26, 26, 0.8); /* Dark overlay */
+
+  /* === HAIRLINES (separators on the dark page) === */
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-line-gold: rgb(212 175 55 / 0.35);
 
   /* === BORDER COLORS === */
   --color-border-primary: #d4af37; /* Gold borders */
@@ -51,24 +54,9 @@
   --color-btn-primary-hover: #b8941f; /* Primary button hover */
   --color-btn-primary-text: #1a1a1a; /* Primary button text */
 
-  --color-btn-secondary-bg: #2d2d2d; /* Secondary button background */
-  --color-btn-secondary-hover: #1a1a1a; /* Secondary button hover */
-  --color-btn-secondary-text: #ffffff; /* Secondary button text */
-
   /* === GRADIENT COLORS === */
   --gradient-gold: linear-gradient(135deg, #d4af37 0%, #cd7f32 100%);
   --gradient-dark: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-  --gradient-hero: linear-gradient(
-    135deg,
-    rgba(26, 26, 26, 0.8) 0%,
-    rgba(212, 175, 55, 0.1) 100%
-  );
-
-  /* === SHADOW COLORS === */
-  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.15);
-  --shadow-heavy: 0 8px 16px rgba(0, 0, 0, 0.2);
-  --shadow-gold: 0 4px 8px rgba(212, 175, 55, 0.3);
 
   /* === TYPOGRAPHY SCALE === */
   --font-size-xs: 0.75rem; /* 12px */
@@ -98,9 +86,14 @@
   --radius-full: 9999px; /* Full rounded */
 
   /* === TRANSITIONS === */
-  --transition-fast: 0.15s ease-in-out;
-  --transition-normal: 0.3s ease-in-out;
+  /* Strong ease-out for UI (emil-design-eng); plain ease for colour changes. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms var(--ease-out);
   --transition-slow: 0.5s ease-in-out;
+
+  /* === LAYOUT === */
+  --header-height: 64px;
 
   /* === BREAKPOINTS (for reference in media queries) === */
   --breakpoint-sm: 576px;
@@ -143,29 +136,3 @@
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
 }
-
-/* === MOBILE-FIRST MEDIA QUERY HELPERS === */
-/* Use these in your component CSS files */
-
-/*
-Example usage in component CSS:
-
-.component {
-  color: var(--color-text-primary);
-  background: var(--color-bg-primary);
-  padding: var(--spacing-md);
-  border-radius: var(--radius-md);
-  transition: var(--transition-normal);
-}
-
-.component:hover {
-  background: var(--color-bg-gold);
-  box-shadow: var(--shadow-gold);
-}
-
-@media (min-width: 768px) {
-  .component {
-    padding: var(--spacing-lg);
-  }
-}
-*/

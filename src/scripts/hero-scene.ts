@@ -67,7 +67,7 @@ function dotTexture() {
 
 export async function init(canvas: HTMLCanvasElement): Promise<GateScene> {
   const hero = canvas.parentElement!;
-  const mark = hero.querySelector<HTMLImageElement>(".hero__logo-item--2")!;
+  const mark = hero.querySelector<HTMLImageElement>(".hero__mark")!;
   const small = innerWidth < 768;
 
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });
@@ -190,8 +190,8 @@ export async function init(canvas: HTMLCanvasElement): Promise<GateScene> {
       pos[o + 2] = b * 4;
     }
     geo.attributes.position.needsUpdate = true;
-    // Formed mark fades out under the real logo; the dust stays faint so the checklist keeps its contrast.
-    mat.opacity = 1 - 0.7 * d;
+    // Formed mark fades out under the real logo; the dust settles at 15% so text over it keeps its contrast.
+    mat.opacity = 1 - 0.85 * d;
     mat.size = Math.max(2.5, spacing * mw * 1.4) * (1 - 0.4 * d);
 
     const damp = 1 - Math.exp(-dt * 4);

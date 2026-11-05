@@ -96,6 +96,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <Font cssVariable="--font-primary" preload={[{ weight: 400, style: "normal", subset: "latin" }]} />
+    <Font cssVariable="--font-display" preload={[{ weight: 700, style: "normal", subset: "latin" }]} />
     {
       noindex ? (
         <meta name="robots" content="noindex" />
@@ -128,7 +129,7 @@ const jsonLd = {
         </>
       )
     }
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#1a1a1a" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
@@ -150,26 +151,15 @@ const jsonLd = {
     <script>
       import { animate, inView } from "motion";
 
-      const ease = [0.25, 0.46, 0.45, 0.94] as const;
-      const rise = (px: number) => ["translateY(" + px + "px)", "translateY(0)"];
-      // Scroll reveals: fire once on entering the viewport.
+      // Strong ease-out (emil-design-eng): the motion is felt at the start, never sluggish.
+      const ease = [0.23, 1, 0.32, 1] as const;
+      // Scroll reveals: one per section, fire once on entering the viewport.
       inView(
         '[data-animate="reveal"]',
         (el) => {
-          animate(el, { opacity: [0, 1], transform: rise(24) }, { duration: 0.7, ease });
+          animate(el, { opacity: [0, 1], transform: ["translateY(12px)", "translateY(0)"] }, { duration: 0.45, ease });
         },
         { margin: "0px 0px -80px 0px" },
-      );
-      inView(
-        '[data-animate="reveal-stagger"]',
-        (el) => {
-          animate(
-            el,
-            { opacity: [0, 1], transform: rise(20) },
-            { duration: 0.6, delay: Number((el as HTMLElement).dataset.delay ?? 0) * 0.15, ease },
-          );
-        },
-        { margin: "0px 0px -40px 0px" },
       );
       document.documentElement.setAttribute("data-fx", "");
     </script>

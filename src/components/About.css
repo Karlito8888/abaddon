@@ -1,70 +1,64 @@
-/* About had the white page background; 30% so the fixed hero backdrop shows through (Hero.css). */
-.about {
-  background-color: rgb(255 255 255 / 0.3);
-}
-
 .about__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-lg);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
-.about__image img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-heavy);
-}
-
-/* Opaque card: the section background is translucent over the dark backdrop. */
-.about__content {
-  background-color: var(--color-bg-primary);
-  padding: var(--spacing-lg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-light);
-}
-
-.about__content .section-title {
-  color: var(--color-text-primary);
-}
-
-.about__content p {
-  margin-bottom: var(--spacing-md);
-  font-size: var(--font-size-sm);
-}
-
-.about__content .about__lead {
-  margin-block: 1rem;
-}
-
-/* FDA Certification Image */
-.about__fda-certification {
-  margin-top: var(--spacing-lg);
-  text-align: center;
-}
-
-.about__fda-image {
-  max-width: 200px;
+.about__image {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-light);
-  transition: var(--transition-normal);
 }
 
-.about__fda-image:hover {
-  transform: scale(1.05);
-  box-shadow: var(--shadow-medium);
+.about__content p {
+  max-width: 36em;
+  color: var(--color-secondary-light-gray);
 }
 
-@media (min-width: 1100px) {
+.about__content strong {
+  color: var(--color-text-light);
+}
+
+.about__content .about__lead {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-light);
+}
+
+/* The licence as a plate: the FDA mark on its own light ground, the number beside it. */
+.about__license {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-line-gold);
+  border-radius: var(--radius-md);
+}
+
+.about__license-logo {
+  flex: 0 0 auto;
+  width: 110px;
+  height: auto;
+  padding: 0.375rem 0.5rem;
+  background-color: var(--color-accent-white);
+  border-radius: var(--radius-sm);
+}
+
+.about__content .about__license-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.about__license-text span {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 992px) {
   .about__grid {
     grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xl);
-  }
-
-  .about__fda-image {
-    max-width: 250px;
   }
 }

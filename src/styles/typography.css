@@ -1,17 +1,15 @@
 /* ===================================
    ABADDON PEST CONTROL - TYPOGRAPHY
-   Modern Typography with Inter Font
+   Barlow for text, Barlow Condensed for headings (Astro fonts API, astro.config.mjs)
    =================================== */
 
-/* Typography styles - Variables are defined in variables.css */
-
-/* Global Typography Reset */
-* {
-  font-family: var(--font-primary);
-  letter-spacing: var(--letter-spacing-base);
+/* Form controls do not inherit the font by default. */
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
-
-/* Base Typography - body styles are in global.css */
 
 /* Headings */
 h1,
@@ -20,64 +18,51 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-primary);
+  font-family: var(--font-display);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-base);
-  margin: 1rem 0 var(--spacing-md) 0;
-  color: var(--color-text-primary);
+  line-height: 1.05;
+  margin: 0 0 var(--spacing-md);
+  color: inherit;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--font-size-5xl);
-  font-weight: var(--font-weight-extrabold);
-  letter-spacing: var(--letter-spacing-tight);
-  color: var(--color-primary-gold);
+  font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
 }
 
 h2 {
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
 }
 
 h3 {
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-semibold);
-}
-
-h4 {
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-semibold);
 }
 
-h5 {
+h4 {
   font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
+}
+
+h5 {
+  font-size: var(--font-size-lg);
 }
 
 h6 {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
 }
 
 /* Paragraphs */
 p {
-  font-family: var(--font-primary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-normal);
-  line-height: var(--line-height-relaxed);
-  letter-spacing: var(--letter-spacing-base);
   margin: 0 0 var(--spacing-md) 0;
+  text-wrap: pretty;
 }
 
 /* Links */
 a {
-  font-family: var(--font-primary);
-  letter-spacing: var(--letter-spacing-base);
   color: var(--color-primary-gold);
   text-decoration: none;
-  transition: var(--transition-normal);
+  transition: color var(--transition-fast);
 }
 
 a:hover {
@@ -88,80 +73,24 @@ a:hover {
 /* Buttons */
 button,
 .btn {
-  font-family: var(--font-primary);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-base);
   text-transform: none;
-}
-
-/* Form Elements */
-input,
-textarea,
-select {
-  font-family: var(--font-primary);
-  font-size: var(--font-size-base);
-  letter-spacing: var(--letter-spacing-base);
-}
-
-/* Lists */
-ul,
-ol {
-  font-family: var(--font-primary);
-  letter-spacing: var(--letter-spacing-base);
-}
-
-li {
-  font-family: var(--font-primary);
-  letter-spacing: var(--letter-spacing-base);
-  line-height: var(--line-height-normal);
 }
 
 /* Small Text */
 small {
   font-size: var(--font-size-sm);
-  letter-spacing: var(--letter-spacing-base);
 }
 
 /* Strong/Bold Text */
 strong,
 b {
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-base);
-}
-
-/* Emphasis */
-em,
-i {
-  font-style: italic;
-  letter-spacing: var(--letter-spacing-base);
 }
 
 /* Code */
 code,
 pre {
   font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
-  letter-spacing: var(--letter-spacing-tight);
-}
-
-/* Responsive Typography */
-@media (max-width: 768px) {
-  :root {
-    --font-size-5xl: 2.5rem; /* 40px */
-    --font-size-4xl: 2rem; /* 32px */
-    --font-size-3xl: 1.5rem; /* 24px */
-  }
-
-  body {
-    font-size: var(--font-size-sm);
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
-    --font-size-5xl: 2rem; /* 32px */
-    --font-size-4xl: 1.75rem; /* 28px */
-    --font-size-3xl: 1.25rem; /* 20px */
-  }
 }
 
 /* Utility Classes */

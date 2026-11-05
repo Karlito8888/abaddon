@@ -10,31 +10,38 @@ import "./Contact.css";
 const [main, second] = PHONES;
 const areas = ["Dasmariñas, Cavite", "Muntinlupa", "Parañaque", "Las Piñas", "Residential & commercial"];
 
-/** One tile per way to reach the company. `icon` is a brand image or an emoji glyph. */
-const tiles: { label: string; value: string; href: string; icon: ImageMetadata | string; external?: boolean }[] = [
-  { label: "Call or text", value: main.display, href: telHref(main.e164), icon: "📞" },
-  { label: "Call or text", value: second.display, href: telHref(second.e164), icon: "📞" },
+// Line icons from Feather (MIT, feathericons.com), drawn with the text colour.
+const glyphs = {
+  phone:
+    '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+  pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+};
+
+/** One row per way to reach the company. `icon` is a brand image or a line glyph. */
+const rows: { label: string; value: string; href: string; icon: ImageMetadata | keyof typeof glyphs; external?: boolean }[] = [
+  { label: "Call or text", value: main.display, href: telHref(main.e164), icon: "phone" },
+  { label: "Call or text", value: second.display, href: telHref(second.e164), icon: "phone" },
   { label: "WhatsApp", value: main.display, href: whatsappHref(main.e164), icon: whatsappIcon, external: true },
   { label: "Viber", value: main.display, href: viberHref(main.e164), icon: viberIcon },
-  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, icon: "✉️" },
-  { label: "Visit us", value: `${ADDRESS.street}, ${ADDRESS.locality}`, href: MAPS_URL, icon: "📍", external: true },
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, icon: "mail" },
+  { label: "Visit us", value: `${ADDRESS.street}, ${ADDRESS.locality}`, href: MAPS_URL, icon: "pin", external: true },
   { label: "Facebook", value: "@Abaddon", href: FACEBOOK_URL, icon: facebookIcon, external: true },
   { label: "TikTok", value: "@abaddon_2020", href: TIKTOK_URL, icon: tiktokIcon, external: true },
 ];
 ---
 
-<section id="contact" class="contact section">
-  <div class="container contact__layout">
-    <div class="contact__pitch" data-animate="reveal">
-      <p class="contact__eyebrow">Free inspection</p>
-      <h2 class="contact__title">Pests at home? Let's talk today.</h2>
+<section id="contact" class="section contact">
+  <div class="container contact__layout" data-animate="reveal">
+    <div class="contact__pitch">
+      <h2 class="contact__title">Pests at home? Let’s talk today.</h2>
       <p class="contact__lead">
         Call, text or message us. We answer every day from 8:00 to 18:00 and come to you across Dasmariñas,
         Muntinlupa, Parañaque and Las Piñas.
       </p>
       <div class="contact__cta">
         <a href={telHref(main.e164)} class="btn btn-primary">Call {main.display}</a>
-        <a href={whatsappHref(main.e164)} class="btn contact__btn-ghost" target="_blank" rel="noopener noreferrer">
+        <a href={whatsappHref(main.e164)} class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
           Message on WhatsApp
         </a>
       </div>
@@ -43,29 +50,29 @@ const tiles: { label: string; value: string; href: string; icon: ImageMetadata |
       </ul>
     </div>
 
-    <div class="contact__channels">
+    <ul class="contact__channels">
       {
-        tiles.map((tile, i) => (
-          <a
-            href={tile.href}
-            class="contact__tile"
-            data-animate="reveal-stagger"
-            data-delay={i % 4}
-            target={tile.external ? "_blank" : undefined}
-            rel={tile.external ? "noopener noreferrer" : undefined}
-          >
-            {typeof tile.icon === "string" ? (
-              <span class="contact__tile-icon" aria-hidden="true">{tile.icon}</span>
-            ) : (
-              <Image src={tile.icon} alt="" class="contact__tile-icon" width={40} height={40} />
-            )}
-            <span class="contact__tile-text">
-              <span class="contact__tile-label">{tile.label}</span>
-              <span class="contact__tile-value">{tile.value}</span>
-            </span>
-          </a>
+        rows.map((row) => (
+          <li>
+            <a
+              href={row.href}
+              class="contact__row"
+              target={row.external ? "_blank" : undefined}
+              rel={row.external ? "noopener noreferrer" : undefined}
+            >
+              <span class="contact__icon" aria-hidden="true">
+                {typeof row.icon === "string" ? (
+                  <svg viewBox="0 0 24 24" set:html={glyphs[row.icon]} />
+                ) : (
+                  <Image src={row.icon} alt="" width={40} height={40} />
+                )}
+              </span>
+              <span class="contact__label">{row.label}</span>
+              <span class="contact__value">{row.value}</span>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>

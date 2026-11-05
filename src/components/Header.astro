@@ -1,22 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo/abaddon-logo-opt.png";
-import { NAV_LINKS } from "../site";
+import { NAV_LINKS, PHONES, telHref } from "../site";
 import "./Header.css";
 ---
 
+<a href="#main" class="skip-link">Skip to content</a>
 <header class="header">
   <div class="container header__container">
-    <a href="#hero">
-      <Image
-        src={logo}
-        alt="Abaddon Pest Control Logo"
-        class="header__logo"
-        width={37}
-        height={50}
-        densities={[1, 2, 3]}
-        loading="eager"
-      />
+    <a href="#hero" class="header__brand">
+      <Image src={logo} alt="" class="header__logo" width={37} height={50} densities={[1, 2, 3]} loading="eager" />
+      <span class="header__name">Abaddon Pest Control</span>
     </a>
 
     <nav class="header__nav" id="header-nav">
@@ -25,7 +19,8 @@ import "./Header.css";
       </ul>
     </nav>
 
-    <a href="#contact" class="btn btn-primary header__cta--desktop">FREE Inspection</a>
+    <a href={telHref(PHONES[0].e164)} class="btn btn-primary header__call">Call</a>
+    <a href="#contact" class="btn btn-primary header__cta">Free inspection</a>
 
     <button class="header__hamburger" aria-label="Navigation menu" aria-expanded="false" aria-controls="header-nav">
       <span class="header__hamburger-line"></span>
@@ -38,8 +33,11 @@ import "./Header.css";
 <script>
   const button = document.querySelector<HTMLButtonElement>(".header__hamburger")!;
   const nav = document.querySelector(".header__nav")!;
-  button.addEventListener("click", () => {
-    const open = nav.classList.toggle("header__nav--open");
+  const toggle = (open: boolean) => {
+    nav.classList.toggle("header__nav--open", open);
     button.setAttribute("aria-expanded", String(open));
-  });
+  };
+  button.addEventListener("click", () => toggle(!nav.classList.contains("header__nav--open")));
+  // A tapped link scrolls to its section: close the menu so it does not cover it.
+  nav.addEventListener("click", (e) => (e.target as Element).closest("a") && toggle(false));
 </script>

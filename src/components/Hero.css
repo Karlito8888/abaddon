@@ -1,19 +1,16 @@
-/* The hero backdrop (gradient, overlay, particles, watermark) is fixed to the viewport and sits
-   behind every section (z-index -1 in the root stacking context: no ancestor may create a
-   stacking context). The other sections keep a 30% background so it shows through. */
+/* The hero backdrop (dark base with a gold glow, particles, watermark) is fixed to the viewport and
+   sits behind every section (z-index -1 in the root stacking context: no ancestor may create a
+   stacking context). Sections have no background of their own, so it shows through everywhere. */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100svh - var(--header-height));
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: var(--color-text-light);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
 }
 
 .hero::before,
 .hero::after,
-.hero__overlay,
 .hero__canvas {
   position: fixed;
   inset: 0;
@@ -23,12 +20,9 @@
 
 .hero::before {
   content: "";
-  /* The hero gradient was designed over the white page; keep that base inside the layer. */
-  background: var(--gradient-hero), var(--color-bg-primary);
-}
-
-.hero__overlay {
-  background-color: var(--color-bg-overlay);
+  background:
+    radial-gradient(ellipse 70% 60% at 75% 30%, rgb(212 175 55 / 0.1), transparent 70%),
+    var(--color-bg-dark);
 }
 
 /* Particle scene. Visible once the WebGL gate marks it live. */
@@ -36,7 +30,7 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 0.6s ease-out;
+  transition: opacity 0.6s var(--ease-out);
 }
 
 .hero__canvas.is-live {
@@ -48,200 +42,107 @@
   content: "";
   inset: 10%;
   background: var(--hero-watermark) no-repeat center center/contain;
-  opacity: 0.1;
+  opacity: 0.06;
 }
 
 .hero__content {
-  position: relative;
-  z-index: 2;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+/* Page-load entrance: one short stagger, the particles are the page's big moment. */
+.hero__text > * {
+  animation: hero-in 0.5s var(--ease-out) both;
+}
+
+.hero__text > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.hero__text > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.hero__text > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
 }
 
 .hero__title {
-  /* Technique pour rendre invisible visuellement mais accessible aux lecteurs d'écran */
-  position: absolute;
-  left: -10000px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  margin-bottom: var(--spacing-lg);
+  line-height: 0.98;
 }
 
-/* Séquence de logos animés */
-.hero__logo-sequence {
+.hero__lead {
+  max-width: 34em;
+  margin-bottom: var(--spacing-xl);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  color: var(--color-secondary-light-gray);
+}
+
+.hero__cta {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* gap: var(--spacing-sm); */
-  margin-block: var(--spacing-lg);
-  min-height: 200px;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
 }
 
-.hero__logo-item {
+.hero__cta .btn {
+  flex: 1 1 100%;
+}
+
+.hero__license {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-secondary-light-gray);
+  overflow-wrap: anywhere;
+}
+
+/* Mobile: the mark sits above the headline. `<Picture>` keeps the class on the <img>; the grid item
+   is its <picture>, so placement goes on the frame. */
+.hero__mark-frame {
+  order: -1;
+  justify-self: center;
+  width: min(44vw, 180px);
+}
+
+/* It appears when the particles have formed it (`.hero--formed`, set by hero-scene.ts); without
+   WebGL the CSS fade plays after 4.5 s instead. */
+.hero__mark {
+  display: block;
   width: 100%;
-  max-width: 260px;
   height: auto;
+  aspect-ratio: 1;
   opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s ease-in-out;
+  transition: opacity 0.6s var(--ease-out);
+  animation: hero-in 0.8s var(--ease-out) 4.5s both;
 }
 
-/* Animation séquentielle avec délais + aspect ratios to prevent CLS */
-.hero__logo-item--1 {
-  aspect-ratio: 429 / 115;
-  animation: fadeInUp 0.8s ease-in-out 0.3s forwards;
-}
-
-/* The mark fades in when the particles have formed it (`.hero--formed`, set by hero-scene.ts).
-   Without WebGL the plain CSS fade below plays after 4.5 s instead. */
-.hero__logo-item--2 {
-  aspect-ratio: 363 / 363;
-  animation: fadeInUp 0.8s ease-in-out 4.5s forwards;
-}
-
-.hero--formed .hero__logo-item--2 {
+.hero--formed .hero__mark {
   animation: none;
   opacity: 1;
-  transform: none;
 }
 
-.hero__logo-item--3 {
-  aspect-ratio: 380 / 132;
-  animation: fadeInUp 0.8s ease-in-out 1.3s forwards;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (min-width: 600px) {
+  .hero__cta .btn {
+    flex: 0 0 auto;
   }
 }
 
-.hero__subtitle {
-  font-family: var(--font-primary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-normal);
-  letter-spacing: var(--letter-spacing-base);
-  line-height: var(--line-height-normal);
-  margin-block: var(--spacing-xl);
-  max-width: 800px;
-  margin-inline: auto;
-}
-
-.hero__services-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  text-align: left;
-  display: inline-block;
-}
-
-.hero__services-list li {
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
-  margin-bottom: var(--spacing-sm);
-  color: var(--color-text-light);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-xs);
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.6s ease-in-out forwards;
-}
-
-/* Animation en cascade pour chaque élément de la liste */
-.hero__services-list li:nth-child(1) {
-  animation-delay: 1.8s; /* Après les logos */
-}
-
-.hero__services-list li:nth-child(2) {
-  animation-delay: 2s;
-}
-
-.hero__services-list li:nth-child(3) {
-  animation-delay: 2.2s;
-}
-
-.hero__services-list li:nth-child(4) {
-  animation-delay: 2.4s;
-}
-
-.hero__services-list li:nth-child(5) {
-  animation-delay: 2.6s;
-}
-
-.hero__services-list li:nth-child(6) {
-  animation-delay: 2.8s;
-}
-
-.hero__services-list li:nth-child(7) {
-  animation-delay: 3s;
-}
-
-.hero__services-list li:before {
-  content: "";
-  flex-shrink: 0;
-}
-
-.hero__services-list strong {
-  color: var(--color-primary-gold);
-  font-weight: var(--font-weight-bold);
-}
-
-/* Animation pour les badges de crédibilité */
-.hero__credentials {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.8s ease-in-out 3.2s forwards;
-}
-
-.hero__badge {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.5s ease-in-out forwards;
-}
-
-.hero__badge:nth-child(1) {
-  animation-delay: 3.4s;
-}
-
-.hero__badge:nth-child(2) {
-  animation-delay: 3.6s;
-}
-
-.hero__badge:nth-child(3) {
-  animation-delay: 3.8s;
-}
-
-@media (min-width: 768px) {
-  .hero__subtitle {
-    font-size: var(--font-size-lg);
+@media (min-width: 992px) {
+  .hero__content {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 
-  .hero__logo-sequence {
-    min-height: 250px;
-  }
-
-  .hero__services-list li {
-    font-size: var(--font-size-md);
-    margin-bottom: var(--spacing-md);
-  }
-}
-
-@media (min-width: 1200px) {
-  .hero__logo-sequence {
-    min-height: 300px;
-  }
-
-  .hero__services-list {
-    max-width: 800px;
-  }
-
-  .hero__services-list li {
-    font-size: var(--font-size-md);
+  .hero__mark-frame {
+    order: 0;
+    width: min(100%, 360px);
   }
 }

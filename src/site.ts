@@ -32,9 +32,9 @@ export const MAPS_URL = `https://www.google.com/maps?q=${GEO.lat},${GEO.lng}`;
 export const SERVICE_AREAS = ["Dasmariñas City, Cavite", "Muntinlupa City", "Parañaque City"];
 
 export const NAV_LINKS = [
-  { name: "Home", href: "#hero" },
   { name: "Services", href: "#services" },
-  { name: "About Us", href: "#about" },
+  { name: "About", href: "#about" },
+  { name: "Work", href: "#work" },
   { name: "Contact", href: "#contact" },
 ];
 

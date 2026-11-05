@@ -1,45 +1,53 @@
-/* Composant Media Simplifié */
-/* 30% so the fixed hero backdrop shows through (Hero.css). */
-.media {
-  background-color: rgb(244 228 188 / 0.3);
-  padding-top: var(--spacing-xl);
-  padding-bottom: var(--spacing-xl);
-}
-
+/* Mosaic: photo 1 is large (2 x 2), photo 6 is wide (2 x 1), the rest single tiles.
+   It fills 2 columns x 6 rows on mobile and 4 columns x 3 rows from 768px without holes. */
 .media__photo-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-xl);
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: clamp(120px, 28vw, 180px);
+  gap: var(--spacing-sm);
 }
 
 .media__photo-item {
   display: block;
-  border: none;
-  padding: 0;
-  background: none;
   width: 100%;
-  height: 200px;
+  height: 100%;
+  padding: 0;
   overflow: hidden;
+  border: none;
   border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: var(--transition-normal);
+  background-color: var(--color-secondary-charcoal);
+  cursor: zoom-in;
 }
 
-.media__photo-item:hover {
-  scale: 1.02; /* not transform: Motion owns it (reveal) */
-  box-shadow: var(--shadow-medium);
+.media__photo-item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.media__photo-item:nth-child(6) {
+  grid-column: span 2;
 }
 
 .media__photo-item img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: var(--transition-normal);
+  transition: scale 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .media__photo-item:hover img {
+    scale: 1.04;
+  }
+}
+
+@media (min-width: 768px) {
+  .media__photo-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(140px, 14vw, 190px);
+    gap: 0.75rem;
+  }
 }
 
 /* Photo viewer dialog */
@@ -52,38 +60,38 @@
   width: calc(100% - 2 * var(--spacing-lg));
   max-height: 90vh;
   overflow: visible;
+  overscroll-behavior: contain;
 }
 
 .media__modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: rgb(0 0 0 / 0.9);
 }
 
 .media__modal-content {
-  background-color: var(--color-bg-primary);
-  border-radius: var(--radius-lg);
-  max-width: 800px;
+  position: relative;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  position: relative;
+  border-radius: var(--radius-md);
+  background-color: #000;
 }
 
 .media__modal-close,
 .media__modal-nav {
   position: absolute;
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  border: none;
-  border-radius: var(--radius-full);
-  width: 40px;
-  height: 40px;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 0.7);
+  color: var(--color-text-light);
   font-size: var(--font-size-lg);
-  z-index: 1001;
-  transition: var(--transition-normal);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
 }
 
 .media__modal-close {
@@ -106,9 +114,11 @@
   right: var(--spacing-md);
 }
 
-.media__modal-close:hover,
-.media__modal-nav:hover {
-  background: rgba(0, 0, 0, 0.9);
+@media (hover: hover) and (pointer: fine) {
+  .media__modal-close:hover,
+  .media__modal-nav:hover {
+    background: rgb(0 0 0 / 0.9);
+  }
 }
 
 .media__modal-counter {
@@ -119,21 +129,19 @@
   margin: 0;
   padding: 2px var(--spacing-sm);
   border-radius: var(--radius-full);
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
+  background: rgb(0 0 0 / 0.7);
+  color: var(--color-text-light);
   font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .media__modal-image {
   touch-action: pan-y; /* horizontal moves stay pointer events for the swipe, vertical ones scroll */
   user-select: none;
-  width: 100%;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #000;
+  width: 100%;
 }
 
 .media__modal-img {
@@ -142,40 +150,4 @@
   max-height: 80vh;
   max-width: 100%;
   object-fit: contain;
-}
-
-/* Responsive Design */
-@media (max-width: 767px) {
-  .media__photo-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    gap: var(--spacing-sm);
-  }
-
-  .media__photo-item {
-    height: 150px;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .media__photo-grid {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: var(--spacing-md);
-  }
-
-  .media__photo-item {
-    height: 180px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .media__photo-grid {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-  }
-
-  .media__photo-item {
-    height: 200px;
-  }
 }
