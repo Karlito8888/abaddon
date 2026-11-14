@@ -28,7 +28,8 @@ async function sampleMark(img: HTMLImageElement, cap: number) {
   ctx.drawImage(img, 0, 0, size, size);
   const data = ctx.getImageData(0, 0, size, size).data;
   // Only the mark's bright pixels (silver ring, gold A): the dark disc behind them would read as a blob.
-  const bright = (o: number) => data[o + 3] > 128 && Math.max(data[o], data[o + 1], data[o + 2]) > 90;
+  const bright = (o: number) =>
+    data[o + 3] > 128 && Math.max(data[o], data[o + 1], data[o + 2]) > 90;
   let opaque = 0;
   for (let o = 0; o < data.length; o += 4) if (bright(o)) opaque++;
   const step = Math.max(1, Math.ceil(Math.sqrt(opaque / cap)));
@@ -70,7 +71,12 @@ export async function init(canvas: HTMLCanvasElement): Promise<GateScene> {
   const mark = hero.querySelector<HTMLImageElement>(".hero__mark")!;
   const small = innerWidth < 768;
 
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "low-power" });
+  const renderer = new WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: false,
+    powerPreference: "low-power",
+  });
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5));
   const tick = Promise.withResolvers<void>();
   setTimeout(tick.resolve);

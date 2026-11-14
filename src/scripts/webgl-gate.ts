@@ -10,9 +10,13 @@ export interface Scene {
 
 export type SceneModule = { init(canvas: HTMLCanvasElement): Scene | Promise<Scene> };
 
-export async function startWhenIdle(canvas: HTMLCanvasElement, load: () => Promise<SceneModule>): Promise<void> {
+export async function startWhenIdle(
+  canvas: HTMLCanvasElement,
+  load: () => Promise<SceneModule>,
+): Promise<void> {
   try {
-    if (!(window.WebGL2RenderingContext && document.createElement("canvas").getContext("webgl2"))) return;
+    if (!(window.WebGL2RenderingContext && document.createElement("canvas").getContext("webgl2")))
+      return;
   } catch {
     return;
   }
@@ -30,7 +34,9 @@ export async function startWhenIdle(canvas: HTMLCanvasElement, load: () => Promi
     const scene = await (await load()).init(canvas);
     scene.start();
     canvas.classList.add("is-live");
-    new IntersectionObserver(([entry]) => (entry.isIntersecting ? scene.start() : scene.stop())).observe(canvas);
+    new IntersectionObserver(([entry]) =>
+      entry.isIntersecting ? scene.start() : scene.stop(),
+    ).observe(canvas);
   } catch (err) {
     console.warn("Animation disabled:", err);
   }

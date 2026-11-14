@@ -80,18 +80,23 @@ no backend, no cookies. `src/pages/404.astro` is the not-found page (served by t
 Astro 7, TypeScript 6 (`@astrojs/check` refuses TypeScript 7), `@astrojs/sitemap`, `sharp`,
 `three` 0.186 (dynamic import, ~130 kB gzip, only when the scene can run), `motion` 14 (in the
 Base bundle).
-Bun only. Dev and preview on port 4330 (4329 is CharmaWeb).
+Vite+ (`vp`, Bun underneath, `bun.lock` the one lockfile). Dev and preview on port 4330 (4329 is
+CharmaWeb).
 
 ```
-bun run check   # astro check && astro build
+vp run gate   # astro check && vp check && astro build
 ```
+
+`vp check` formats with Oxfmt and lints with Oxlint (type-aware) from `vite.config.ts`; `.astro`
+files are covered by `astro check` only. Run Astro through the package scripts (`vp run dev`,
+`vp run build`), never `vp dev` / `vp build`.
 
 Pitfall: `astro dev` and `astro preview` both daemonize (`astro dev stop`, `astro preview stop`);
 `preview` serves `dist/`, so rebuild before re-testing.
 
 ## Deployment
 
-Push to `main` → `.github/workflows/deploy.yml` → `bun run check` → `wrangler deploy` → Worker
+Push to `main` → `.github/workflows/deploy.yml` → `vp run gate` → `wrangler deploy` → Worker
 `abaddon` (static assets only) on custom domain `abaddon.charmaweb.com`, Cloudflare account
 `charmaweb11@gmail.com`. Repository secret `CLOUDFLARE_API_TOKEN` (same token as CharmaWeb,
 `charmaweb-setup-deploy`), variable `CLOUDFLARE_ACCOUNT_ID`.

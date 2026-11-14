@@ -3,9 +3,9 @@
 One-page static site for Abaddon Pest Control Services Inc., an FDA-licensed pest control operator in Dasmariñas, Cavite. Built with Astro 7, no client framework.
 
 ```bash
-bun install
-bun run dev      # http://localhost:4330
-bun run check    # astro check + production build into dist/
+vp install
+vp run dev       # http://localhost:4330
+vp run gate      # astro check + vp check + production build into dist/
 ```
 
 - Business data (name, phones, e-mail, address, coordinates, social links, FDA license, service areas) lives in `src/site.ts`. The layout, the components and the JSON-LD all read from it.
