@@ -5,7 +5,7 @@
 - `vp run gate` runs `astro check && vp check && astro build`; run it before every commit. `vp check` formats with Oxfmt and lints with Oxlint from `vite.config.ts`; `.astro` files are covered by `astro check` only.
 - `vp run dev` and `vp run preview` serve on port 4330 (4329 is CharmaWeb).
 - `astro dev` and `astro preview` daemonize: stop them with `astro dev stop` and `astro preview stop`. `preview` serves `dist/`: rebuild before re-testing.
-- Deploy: a push to `main` runs `.github/workflows/deploy.yml` (gate, then `wrangler deploy`) to Worker `abaddon` on `abaddon.charmaweb.com`, Cloudflare account `charmaweb11@gmail.com`. Repository secret `CLOUDFLARE_API_TOKEN` (same token as CharmaWeb, `charmaweb-setup-deploy`), variable `CLOUDFLARE_ACCOUNT_ID`.
+- Deploy: Cloudflare Workers Builds on each push to `main` (build `vp run gate`, deploy `vpx wrangler deploy`) to Worker `abaddon` on `abaddon.charmaweb.com`, account `charmaweb11@gmail.com`; settings in the dashboard, Settings > Build.
 
 ## Gotchas
 
